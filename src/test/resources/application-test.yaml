@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: smartekyc-test
+  datasource:
+    url: jdbc:h2:mem:smartekyc_app;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  sql:
+    init:
+      mode: never
+
+app:
+  root-username: admin
+  root-password: admin
+  seed-demo: true
+  pii-pepper: pepper-uji
+  session-secret: sesi-uji
+  upload-dir: target/test-uploads
+  openai:
+    endpoint:
+    key:
+    model: test-model
