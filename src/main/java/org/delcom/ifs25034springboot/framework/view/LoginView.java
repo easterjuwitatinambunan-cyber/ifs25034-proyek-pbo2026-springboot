@@ -10,6 +10,7 @@ import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.html.Div;
 import com.vaadin.flow.component.html.H1;
 import com.vaadin.flow.component.html.Input;
+import com.vaadin.flow.component.html.Main;
 import com.vaadin.flow.component.html.NativeButton;
 import com.vaadin.flow.component.html.Paragraph;
 import com.vaadin.flow.component.html.Span;
@@ -25,7 +26,7 @@ import com.vaadin.flow.router.RouterLink;
 
 @Route("login")
 @PageTitle("Masuk | Smart E-KYC")
-public class LoginView extends Div implements BeforeEnterObserver {
+public class LoginView extends Main implements BeforeEnterObserver {
     private final AuthUseCase auth;
     private final AuthSession session;
     private final Input username = new Input();

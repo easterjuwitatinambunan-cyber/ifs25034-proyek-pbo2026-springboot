@@ -1,7 +1,5 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
-
 :root {
-  --lumo-font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --lumo-font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
   --lumo-primary-color: #005fdb;
   --lumo-primary-text-color: #005fdb;
   --lumo-primary-contrast-color: #ffffff;
@@ -1056,4 +1054,14 @@ vaadin-dialog-overlay::part(footer) {
 
 .login-submit:hover {
   background: var(--kyc-primary-hover);
+}
+
+/* Perbaikan Axe Core (Serious - link-in-text-block): link di dalam teks wajib memiliki garis bawah */
+.login-card a,
+.login-card a[router-link] {
+  color: var(--kyc-primary);
+  font-weight: 600;
+  text-decoration: underline !important;
+  text-underline-thickness: 1.5px;
+  text-underline-offset: 3px;
 }

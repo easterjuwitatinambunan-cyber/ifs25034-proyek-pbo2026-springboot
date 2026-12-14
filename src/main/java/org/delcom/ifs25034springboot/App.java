@@ -3,6 +3,7 @@ package org.delcom.ifs25034springboot;
 import com.vaadin.flow.component.dependency.StyleSheet;
 import com.vaadin.flow.component.page.AppShellConfigurator;
 import com.vaadin.flow.component.page.Push;
+import com.vaadin.flow.server.AppShellSettings;
 import com.vaadin.flow.server.PWA;
 import com.vaadin.flow.theme.lumo.Lumo;
 import org.springframework.boot.SpringApplication;
@@ -18,5 +19,13 @@ public class App implements AppShellConfigurator {
     public static void main(String[] args) {
         DotEnv.load();
         SpringApplication.run(App.class, args);
+    }
+
+    @Override
+    public void configurePage(AppShellSettings settings) {
+        settings.addMetaTag(
+                "description",
+                "Portal Internal Sistem Verifikasi Calon Nasabah (Smart E-KYC) dan Kepatuhan Perbankan berbasis Spring Boot dan Vaadin 25."
+        );
     }
 }

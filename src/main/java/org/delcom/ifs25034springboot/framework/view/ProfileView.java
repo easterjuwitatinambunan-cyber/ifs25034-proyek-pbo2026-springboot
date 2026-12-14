@@ -11,7 +11,8 @@ import com.vaadin.flow.component.avatar.Avatar;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.html.Div;
-import com.vaadin.flow.component.html.H2;
+import com.vaadin.flow.component.html.H1;
+import com.vaadin.flow.component.html.Main;
 import com.vaadin.flow.component.html.Paragraph;
 import com.vaadin.flow.component.html.Span;
 import com.vaadin.flow.component.orderedlayout.FlexComponent;
@@ -46,7 +47,7 @@ public class ProfileView extends VerticalLayout {
         avatar.setWidth("64px");
         avatar.setHeight("64px");
 
-        H2 title = new H2("Pengaturan Profil Pengguna");
+        H1 title = new H1("Pengaturan Profil Pengguna");
         title.getStyle().set("margin", "0").set("font-size", "1.1rem").set("color", "#0f2544");
         roleLabel.addClassName("cell-meta");
 
@@ -74,8 +75,11 @@ public class ProfileView extends VerticalLayout {
         card.setWidthFull();
         card.getStyle().set("padding", "1.5rem").set("margin", "1.75rem auto");
 
-        add(card, MainLayout.createPortalFooter());
-        expand(card);
+        Main mainLandmark = new Main(card);
+        mainLandmark.setWidthFull();
+
+        add(mainLandmark, MainLayout.createPortalFooter());
+        expand(mainLandmark);
     }
 
     @Override

@@ -13,8 +13,9 @@ import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.grid.Grid;
 import com.vaadin.flow.component.grid.GridVariant;
 import com.vaadin.flow.component.html.Div;
+import com.vaadin.flow.component.html.H1;
 import com.vaadin.flow.component.html.H2;
-import com.vaadin.flow.component.html.H3;
+import com.vaadin.flow.component.html.Main;
 import com.vaadin.flow.component.html.Paragraph;
 import com.vaadin.flow.component.html.Span;
 import com.vaadin.flow.component.icon.Icon;
@@ -48,7 +49,7 @@ public class UsersView extends VerticalLayout implements BeforeEnterObserver {
 
         Div banner = buildAdminBanner();
 
-        H3 tableTitle = new H3("Daftar Petugas KYC & Supervisor");
+        H2 tableTitle = new H2("Daftar Petugas KYC & Supervisor");
         tableTitle.addClassName("grid-card-title");
         countBadge.addClassName("grid-count-badge");
         HorizontalLayout leftHead = new HorizontalLayout(new Icon(VaadinIcon.USERS), tableTitle);
@@ -84,15 +85,18 @@ public class UsersView extends VerticalLayout implements BeforeEnterObserver {
         content.addClassName("page-container");
         content.setPadding(false);
 
-        add(content, MainLayout.createPortalFooter());
-        expand(content);
+        Main mainLandmark = new Main(content);
+        mainLandmark.setWidthFull();
+
+        add(mainLandmark, MainLayout.createPortalFooter());
+        expand(mainLandmark);
     }
 
     private static Div buildAdminBanner() {
         Div iconBox = new Div(new Icon(VaadinIcon.SHIELD));
         iconBox.addClassNames("kpi-icon-box", "kpi-icon-indigo");
 
-        H2 title = new H2("Mode Compliance Supervisor (Role: ADMIN)");
+        H1 title = new H1("Mode Compliance Supervisor (Role: ADMIN)");
         title.addClassName("admin-banner-title");
         Paragraph desc = new Paragraph("Anda dapat mengaudit seluruh data pengajuan nasabah milik Staf KYC secara Read-Only tanpa mengubah status maupun menghapus berkas.");
         desc.addClassName("admin-banner-desc");

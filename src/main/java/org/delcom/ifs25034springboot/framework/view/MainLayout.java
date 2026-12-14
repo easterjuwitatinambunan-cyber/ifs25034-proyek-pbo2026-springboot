@@ -8,7 +8,10 @@ import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.dialog.Dialog;
 import com.vaadin.flow.component.html.Div;
+import com.vaadin.flow.component.html.Footer;
 import com.vaadin.flow.component.html.H3;
+import com.vaadin.flow.component.html.Header;
+import com.vaadin.flow.component.html.Nav;
 import com.vaadin.flow.component.html.Paragraph;
 import com.vaadin.flow.component.html.Pre;
 import com.vaadin.flow.component.html.Span;
@@ -23,7 +26,7 @@ import com.vaadin.flow.router.RouterLink;
 
 public class MainLayout extends AppLayout implements BeforeEnterObserver {
     private final AuthSession session;
-    private final Div header = new Div();
+    private final Header header = new Header();
 
     public MainLayout(AuthSession session) {
         this.session = session;
@@ -60,8 +63,9 @@ public class MainLayout extends AppLayout implements BeforeEnterObserver {
         Div brandGroup = new Div(shieldBadge, brandText);
         brandGroup.addClassName("portal-brand-group");
 
-        Div nav = new Div();
+        Nav nav = new Nav();
         nav.addClassName("portal-nav-links");
+        nav.getElement().setAttribute("aria-label", "Navigasi Utama");
         nav.add(new RouterLink("Berkas KYC", KycView.class));
         if (session.isAdmin()) {
             nav.add(new RouterLink("Pengguna", UsersView.class));
@@ -164,12 +168,12 @@ public class MainLayout extends AppLayout implements BeforeEnterObserver {
         return card;
     }
 
-    static Div createPortalFooter() {
+    static Footer createPortalFooter() {
         Span left = new Span("© 2026 Sistem Verifikasi Calon Nasabah • Arsitektur Spring Boot 4 + Vaadin 25 + JDBC PostgreSQL");
         Span right = new Span("Clean Architecture: domain • usecase • adapter • framework");
         Div inner = new Div(left, right);
         inner.addClassName("portal-footer-inner");
-        Div footer = new Div(inner);
+        Footer footer = new Footer(inner);
         footer.addClassName("portal-footer");
         return footer;
     }

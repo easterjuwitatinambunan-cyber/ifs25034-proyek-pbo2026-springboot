@@ -9,6 +9,12 @@ spring:
   sql:
     init:
       mode: never
+  web:
+    resources:
+      cache:
+        cachecontrol:
+          max-age: 365d
+          cache-public: true
   devtools:
     restart:
       enabled: true
@@ -19,6 +25,10 @@ spring:
 
 server:
   port: ${APP_PORT:${PORT:8080}}
+  compression:
+    enabled: true
+    mime-types: text/html,text/xml,text/plain,text/css,text/javascript,application/javascript,application/json
+    min-response-size: 1024
   servlet:
     session:
       timeout: 8h
@@ -42,3 +52,4 @@ vaadin:
   launch-browser: false
   liveReload:
     enabled: true
+  exclude-urls: /robots.txt

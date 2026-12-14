@@ -9,7 +9,8 @@ import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.html.Div;
-import com.vaadin.flow.component.html.H2;
+import com.vaadin.flow.component.html.H1;
+import com.vaadin.flow.component.html.Main;
 import com.vaadin.flow.component.html.Paragraph;
 import com.vaadin.flow.component.html.Span;
 import com.vaadin.flow.component.icon.Icon;
@@ -30,7 +31,7 @@ public class UserSubmissionsView extends VerticalLayout implements HasUrlParamet
     private final KycUseCase kyc;
     private final UserUseCase users;
     private final AuthSession session;
-    private final H2 bannerTitle = new H2("Audit Berkas Staf KYC (Read-Only)");
+    private final H1 bannerTitle = new H1("Audit Berkas Staf KYC (Read-Only)");
     private int userId;
     private final SubmissionGrid grid;
 
@@ -57,8 +58,11 @@ public class UserSubmissionsView extends VerticalLayout implements HasUrlParamet
         content.addClassName("page-container");
         content.setPadding(false);
 
-        add(content, MainLayout.createPortalFooter());
-        expand(content);
+        Main mainLandmark = new Main(content);
+        mainLandmark.setWidthFull();
+
+        add(mainLandmark, MainLayout.createPortalFooter());
+        expand(mainLandmark);
     }
 
     private Div buildBanner() {

@@ -16,7 +16,7 @@ import com.vaadin.flow.component.dialog.Dialog;
 import com.vaadin.flow.component.grid.Grid;
 import com.vaadin.flow.component.grid.GridVariant;
 import com.vaadin.flow.component.html.Div;
-import com.vaadin.flow.component.html.H3;
+import com.vaadin.flow.component.html.H2;
 import com.vaadin.flow.component.html.Image;
 import com.vaadin.flow.component.html.Span;
 import com.vaadin.flow.component.icon.Icon;
@@ -44,7 +44,7 @@ class SubmissionGrid extends VerticalLayout {
     private final Select<TierFilter> tier = new Select<>();
     private final Select<SortOption> sort = new Select<>();
     private final Grid<KycSubmission> grid = new Grid<>();
-    private final H3 gridTitle = new H3("Daftar Berkas Pengajuan Calon Nasabah");
+    private final H2 gridTitle = new H2("Daftar Berkas Pengajuan Calon Nasabah");
     private final Span countBadge = new Span("Menampilkan 0 data");
 
     SubmissionGrid(Function<ListQuery, List<KycSubmission>> loader, Consumer<KycSubmission> onInspect,

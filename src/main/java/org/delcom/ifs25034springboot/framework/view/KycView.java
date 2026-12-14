@@ -15,7 +15,8 @@ import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.html.Div;
-import com.vaadin.flow.component.html.H2;
+import com.vaadin.flow.component.html.H1;
+import com.vaadin.flow.component.html.Main;
 import com.vaadin.flow.component.html.Paragraph;
 import com.vaadin.flow.component.html.Span;
 import com.vaadin.flow.component.icon.Icon;
@@ -85,15 +86,18 @@ public class KycView extends VerticalLayout {
         content.addClassName("page-container");
         content.setPadding(false);
 
-        add(content, MainLayout.createPortalFooter());
-        expand(content);
+        Main mainLandmark = new Main(content);
+        mainLandmark.setWidthFull();
+
+        add(mainLandmark, MainLayout.createPortalFooter());
+        expand(mainLandmark);
     }
 
     private Div buildAiGeneratorPanel() {
         Div sparkle = new Div(new Icon(VaadinIcon.MAGIC));
         sparkle.addClassName("ai-sparkle-box");
 
-        H2 title = new H2("AI Generator Data Calon Nasabah");
+        H1 title = new H1("AI Generator Data Calon Nasabah");
         title.addClassName("ai-panel-title");
         Paragraph sub = new Paragraph("Isi data simulasi pengajuan nasabah baru secara otomatis ke database PostgreSQL tanpa input manual satu per satu.");
         sub.addClassName("ai-panel-subtitle");

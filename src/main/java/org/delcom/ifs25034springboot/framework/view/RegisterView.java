@@ -8,6 +8,7 @@ import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.html.Div;
 import com.vaadin.flow.component.html.H1;
+import com.vaadin.flow.component.html.Main;
 import com.vaadin.flow.component.html.Paragraph;
 import com.vaadin.flow.component.html.Span;
 import com.vaadin.flow.component.icon.Icon;
@@ -23,7 +24,7 @@ import com.vaadin.flow.router.RouterLink;
 
 @Route("register")
 @PageTitle("Daftar | Smart E-KYC")
-public class RegisterView extends Div implements BeforeEnterObserver {
+public class RegisterView extends Main implements BeforeEnterObserver {
     private final AuthUseCase auth;
     private final AuthSession session;
     private final TextField name = new TextField("Nama Lengkap Petugas");

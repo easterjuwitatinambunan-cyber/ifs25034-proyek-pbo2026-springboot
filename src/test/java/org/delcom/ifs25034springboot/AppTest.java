@@ -3,6 +3,12 @@ package org.delcom.ifs25034springboot;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verify;
+
+import com.vaadin.flow.server.AppShellSettings;
 
 import org.delcom.ifs25034springboot.domain.entity.ListQuery;
 import org.delcom.ifs25034springboot.domain.entity.Role;
@@ -32,6 +38,13 @@ class AppTest {
         User admin = users.findByUsername("admin").orElseThrow();
         assertEquals(Role.ADMIN, admin.getRole());
         assertTrue(kycUseCase.list(admin, ListQuery.defaults()).size() >= 4);
+    }
+
+    @Test
+    void configurePageAddsMetaDescription() {
+        AppShellSettings settings = mock(AppShellSettings.class);
+        new App().configurePage(settings);
+        verify(settings).addMetaTag(eq("description"), anyString());
     }
 
     @Test

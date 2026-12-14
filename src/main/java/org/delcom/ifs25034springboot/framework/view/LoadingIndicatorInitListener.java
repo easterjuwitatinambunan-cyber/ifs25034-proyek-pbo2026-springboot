@@ -10,10 +10,14 @@ public class LoadingIndicatorInitListener implements VaadinServiceInitListener {
     @Override
     public void serviceInit(ServiceInitEvent event) {
         event.getSource().addUIInitListener(uiEvent -> {
-            var config = uiEvent.getUI().getLoadingIndicatorConfiguration();
+            var ui = uiEvent.getUI();
+            var config = ui.getLoadingIndicatorConfiguration();
             config.setFirstDelay(150);
             config.setSecondDelay(1500);
             config.setThirdDelay(5000);
+            ui.getPage().executeJs(
+                    "const ci = document.querySelector('vaadin-connection-indicator'); if (ci) { ci.setAttribute('aria-hidden', 'true'); }"
+            );
         });
     }
 }
