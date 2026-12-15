@@ -40,13 +40,24 @@ class VaadinCacheFilterTest {
     }
 
     @Test
-    void ignoresNonVaadinOrNullPaths() throws Exception {
+    void sanitizesNoStoreForHtmlPagesToSupportBfcache() throws Exception {
         VaadinCacheFilter filter = new VaadinCacheFilter();
         MockHttpServletRequest reqLogin = new MockHttpServletRequest("GET", "/login");
         MockHttpServletResponse resLogin = new MockHttpServletResponse();
-        filter.doFilter(reqLogin, resLogin, PASS_THROUGH_CHAIN);
-        assertNull(resLogin.getHeader(HttpHeaders.CACHE_CONTROL));
+        FilterChain htmlChain = (req, res) -> {
+            HttpServletResponse httpRes = (HttpServletResponse) res;
+            httpRes.setHeader(HttpHeaders.CACHE_CONTROL, "no-cache, no-store, must-revalidate");
+            httpRes.addHeader(HttpHeaders.CACHE_CONTROL, "no-store");
+            httpRes.setHeader("X-Frame-Options", "SAMEORIGIN");
+            httpRes.addHeader("X-Content-Type-Options", "nosniff");
+        };
+        filter.doFilter(reqLogin, resLogin, htmlChain);
+        assertEquals(VaadinCacheFilter.BFCACHE_SAFE_HTML_CACHE, resLogin.getHeader(HttpHeaders.CACHE_CONTROL));
+        assertEquals("SAMEORIGIN", resLogin.getHeader("X-Frame-Options"));
+        assertEquals("nosniff", resLogin.getHeader("X-Content-Type-Options"));
 
+        assertNull(VaadinCacheFilter.sanitizeCacheHeader(null));
+        assertEquals("public, max-age=60", VaadinCacheFilter.sanitizeCacheHeader("public, max-age=60"));
         assertFalse(VaadinCacheFilter.isCacheableVaadinAsset(null));
         assertFalse(VaadinCacheFilter.isCacheableVaadinAsset("/styles.css"));
         assertTrue(VaadinCacheFilter.isCacheableVaadinAsset("/VAADIN/build/chunk.js"));

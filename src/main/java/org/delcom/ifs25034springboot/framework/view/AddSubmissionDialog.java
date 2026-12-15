@@ -163,6 +163,7 @@ class AddSubmissionDialog extends Dialog {
                 close();
                 onSaved.run();
             }
+            ui.push();
         }));
     }
 
