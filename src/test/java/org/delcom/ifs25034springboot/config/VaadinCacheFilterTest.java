@@ -8,10 +8,13 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.http.HttpServletResponse;
 import org.junit.jupiter.api.Test;
+import org.springframework.http.HttpHeaders;
 import org.springframework.mock.web.MockHttpServletRequest;
 import org.springframework.mock.web.MockHttpServletResponse;
 
 class VaadinCacheFilterTest {
+    private static final FilterChain PASS_THROUGH_CHAIN = (req, res) -> res.setContentType("application/javascript");
+
     @Test
     void setsImmutableCacheControlForVaadinBuildAndStaticAssets() throws Exception {
         VaadinCacheFilter filter = new VaadinCacheFilter();
@@ -20,20 +23,20 @@ class VaadinCacheFilterTest {
         MockHttpServletResponse resBuild = new MockHttpServletResponse();
         FilterChain chainOverrides = (req, res) -> {
             HttpServletResponse httpRes = (HttpServletResponse) res;
-            httpRes.setHeader("Cache-Control", "no-cache");
-            httpRes.addHeader("Cache-Control", "no-store");
+            httpRes.setHeader(HttpHeaders.CACHE_CONTROL, "no-cache");
+            httpRes.addHeader(HttpHeaders.CACHE_CONTROL, "no-store");
             httpRes.setHeader("X-Custom", "ok");
             httpRes.addHeader("X-Extra", "yes");
         };
         filter.doFilter(reqBuild, resBuild, chainOverrides);
-        assertEquals(VaadinCacheFilter.CACHE_VALUE, resBuild.getHeader("Cache-Control"));
+        assertEquals(VaadinCacheFilter.CACHE_VALUE, resBuild.getHeader(HttpHeaders.CACHE_CONTROL));
         assertEquals("ok", resBuild.getHeader("X-Custom"));
         assertEquals("yes", resBuild.getHeader("X-Extra"));
 
         MockHttpServletRequest reqStatic = new MockHttpServletRequest("GET", "/VAADIN/static/push/vaadinPush-min.js");
         MockHttpServletResponse resStatic = new MockHttpServletResponse();
-        filter.doFilter(reqStatic, resStatic, (req, res) -> { });
-        assertEquals(VaadinCacheFilter.CACHE_VALUE, resStatic.getHeader("Cache-Control"));
+        filter.doFilter(reqStatic, resStatic, PASS_THROUGH_CHAIN);
+        assertEquals(VaadinCacheFilter.CACHE_VALUE, resStatic.getHeader(HttpHeaders.CACHE_CONTROL));
     }
 
     @Test
@@ -41,8 +44,8 @@ class VaadinCacheFilterTest {
         VaadinCacheFilter filter = new VaadinCacheFilter();
         MockHttpServletRequest reqLogin = new MockHttpServletRequest("GET", "/login");
         MockHttpServletResponse resLogin = new MockHttpServletResponse();
-        filter.doFilter(reqLogin, resLogin, (req, res) -> { });
-        assertNull(resLogin.getHeader("Cache-Control"));
+        filter.doFilter(reqLogin, resLogin, PASS_THROUGH_CHAIN);
+        assertNull(resLogin.getHeader(HttpHeaders.CACHE_CONTROL));
 
         assertFalse(VaadinCacheFilter.isCacheableVaadinAsset(null));
         assertFalse(VaadinCacheFilter.isCacheableVaadinAsset("/styles.css"));
