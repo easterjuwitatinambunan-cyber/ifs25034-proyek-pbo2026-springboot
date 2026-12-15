@@ -99,7 +99,6 @@ class GenerateAiDialog extends Dialog {
                     generated = result;
                     preview.setItems(result);
                     save.setEnabled(true);
-                    ui.push();
                 }));
     }
 

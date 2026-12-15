@@ -219,7 +219,6 @@ public class KycView extends VerticalLayout {
                     } catch (DomainException e) {
                         Notify.error(e);
                     }
-                    ui.push();
                 }));
     }
 

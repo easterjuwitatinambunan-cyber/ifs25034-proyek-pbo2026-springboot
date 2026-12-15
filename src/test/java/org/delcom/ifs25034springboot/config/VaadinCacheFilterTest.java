@@ -16,7 +16,7 @@ class VaadinCacheFilterTest {
     private static final FilterChain PASS_THROUGH_CHAIN = (req, res) -> res.setContentType("application/javascript");
 
     @Test
-    void setsImmutableCacheControlForVaadinBuildAndStaticAssets() throws Exception {
+    void setsImmutableCacheControlForVaadinStaticAndThemeAssets() throws Exception {
         VaadinCacheFilter filter = new VaadinCacheFilter();
 
         MockHttpServletRequest reqBuild = new MockHttpServletRequest("GET", "/VAADIN/build/app.js");
@@ -33,34 +33,26 @@ class VaadinCacheFilterTest {
         assertEquals("ok", resBuild.getHeader("X-Custom"));
         assertEquals("yes", resBuild.getHeader("X-Extra"));
 
-        MockHttpServletRequest reqStatic = new MockHttpServletRequest("GET", "/VAADIN/static/push/vaadinPush-min.js");
-        MockHttpServletResponse resStatic = new MockHttpServletResponse();
-        filter.doFilter(reqStatic, resStatic, PASS_THROUGH_CHAIN);
-        assertEquals(VaadinCacheFilter.CACHE_VALUE, resStatic.getHeader(HttpHeaders.CACHE_CONTROL));
+        MockHttpServletRequest reqLumo = new MockHttpServletRequest("GET", "/lumo/lumo.css");
+        MockHttpServletResponse resLumo = new MockHttpServletResponse();
+        filter.doFilter(reqLumo, resLumo, PASS_THROUGH_CHAIN);
+        assertEquals(VaadinCacheFilter.CACHE_VALUE, resLumo.getHeader(HttpHeaders.CACHE_CONTROL));
     }
 
     @Test
-    void sanitizesNoStoreForHtmlPagesToSupportBfcache() throws Exception {
+    void ignoresDynamicRoutesAndNullPaths() throws Exception {
         VaadinCacheFilter filter = new VaadinCacheFilter();
         MockHttpServletRequest reqLogin = new MockHttpServletRequest("GET", "/login");
         MockHttpServletResponse resLogin = new MockHttpServletResponse();
-        FilterChain htmlChain = (req, res) -> {
-            HttpServletResponse httpRes = (HttpServletResponse) res;
-            httpRes.setHeader(HttpHeaders.CACHE_CONTROL, "no-cache, no-store, must-revalidate");
-            httpRes.addHeader(HttpHeaders.CACHE_CONTROL, "no-store");
-            httpRes.setHeader("X-Frame-Options", "SAMEORIGIN");
-            httpRes.addHeader("X-Content-Type-Options", "nosniff");
-        };
-        filter.doFilter(reqLogin, resLogin, htmlChain);
-        assertEquals(VaadinCacheFilter.BFCACHE_SAFE_HTML_CACHE, resLogin.getHeader(HttpHeaders.CACHE_CONTROL));
-        assertEquals("SAMEORIGIN", resLogin.getHeader("X-Frame-Options"));
-        assertEquals("nosniff", resLogin.getHeader("X-Content-Type-Options"));
+        filter.doFilter(reqLogin, resLogin, PASS_THROUGH_CHAIN);
+        assertNull(resLogin.getHeader(HttpHeaders.CACHE_CONTROL));
 
-        assertNull(VaadinCacheFilter.sanitizeCacheHeader(null));
-        assertEquals("public, max-age=60", VaadinCacheFilter.sanitizeCacheHeader("public, max-age=60"));
-        assertFalse(VaadinCacheFilter.isCacheableVaadinAsset(null));
-        assertFalse(VaadinCacheFilter.isCacheableVaadinAsset("/styles.css"));
-        assertTrue(VaadinCacheFilter.isCacheableVaadinAsset("/VAADIN/build/chunk.js"));
-        assertTrue(VaadinCacheFilter.isCacheableVaadinAsset("/VAADIN/static/push.js"));
+        assertFalse(VaadinCacheFilter.isCacheableStaticAsset(null));
+        assertFalse(VaadinCacheFilter.isCacheableStaticAsset("/robots.txt"));
+        assertTrue(VaadinCacheFilter.isCacheableStaticAsset("/VAADIN/build/chunk.js"));
+        assertTrue(VaadinCacheFilter.isCacheableStaticAsset("/VAADIN/static/push.js"));
+        assertTrue(VaadinCacheFilter.isCacheableStaticAsset("/lumo/lumo.css"));
+        assertTrue(VaadinCacheFilter.isCacheableStaticAsset("/icons/icon.png"));
+        assertTrue(VaadinCacheFilter.isCacheableStaticAsset("/styles.css"));
     }
 }
