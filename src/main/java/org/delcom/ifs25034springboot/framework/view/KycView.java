@@ -36,7 +36,7 @@ import java.util.concurrent.CompletionException;
 
 @Route(value = "", layout = MainLayout.class)
 @PageTitle("Berkas KYC | Smart E-KYC")
-public class KycView extends VerticalLayout {
+public class KycView extends Main {
     private final KycUseCase kycUseCase;
     private final KycAiUseCase aiUseCase;
     private final FileStorage storage;
@@ -63,10 +63,8 @@ public class KycView extends VerticalLayout {
         this.storage = storage;
         this.session = session;
 
-        setPadding(false);
-        setSpacing(false);
         setWidthFull();
-        getStyle().set("min-height", "calc(100vh - 64px)");
+        getStyle().set("display", "flex").set("flex-direction", "column").set("min-height", "calc(100vh - 64px)");
 
         Div cards = new Div(
                 kpiCard("Total Berkas", total, "berkas tercatat", "summary-subpill", "", VaadinIcon.FOLDER_OPEN, "kpi-icon-blue"),
@@ -86,11 +84,8 @@ public class KycView extends VerticalLayout {
         content.addClassName("page-container");
         content.setPadding(false);
 
-        Main mainLandmark = new Main(content);
-        mainLandmark.setWidthFull();
-
-        add(mainLandmark, MainLayout.createPortalFooter());
-        expand(mainLandmark);
+        content.getStyle().set("flex", "1 0 auto");
+        add(content, MainLayout.createPortalFooter());
     }
 
     private Div buildAiGeneratorPanel() {

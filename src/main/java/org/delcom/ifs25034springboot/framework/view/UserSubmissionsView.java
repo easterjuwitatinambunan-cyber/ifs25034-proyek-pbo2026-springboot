@@ -27,7 +27,7 @@ import com.vaadin.flow.router.Route;
 
 @Route(value = "user-submissions", layout = MainLayout.class)
 @PageTitle("Audit Berkas Pengguna | Smart E-KYC")
-public class UserSubmissionsView extends VerticalLayout implements HasUrlParameter<Integer>, BeforeEnterObserver {
+public class UserSubmissionsView extends Main implements HasUrlParameter<Integer>, BeforeEnterObserver {
     private final KycUseCase kyc;
     private final UserUseCase users;
     private final AuthSession session;
@@ -39,10 +39,8 @@ public class UserSubmissionsView extends VerticalLayout implements HasUrlParamet
         this.kyc = kyc;
         this.users = users;
         this.session = session;
-        setPadding(false);
-        setSpacing(false);
         setWidthFull();
-        getStyle().set("min-height", "calc(100vh - 64px)");
+        getStyle().set("display", "flex").set("flex-direction", "column").set("min-height", "calc(100vh - 64px)");
 
         Div banner = buildBanner();
 
@@ -58,11 +56,8 @@ public class UserSubmissionsView extends VerticalLayout implements HasUrlParamet
         content.addClassName("page-container");
         content.setPadding(false);
 
-        Main mainLandmark = new Main(content);
-        mainLandmark.setWidthFull();
-
-        add(mainLandmark, MainLayout.createPortalFooter());
-        expand(mainLandmark);
+        content.getStyle().set("flex", "1 0 auto");
+        add(content, MainLayout.createPortalFooter());
     }
 
     private Div buildBanner() {
