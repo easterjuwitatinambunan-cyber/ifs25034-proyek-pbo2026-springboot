@@ -17,18 +17,16 @@ spring:
           cache-public: true
   devtools:
     restart:
-      enabled: true
-      poll-interval: 1s
-      quiet-period: 400ms
+      enabled: false
     livereload:
-      enabled: true
+      enabled: false
 
 server:
   port: ${APP_PORT:${PORT:8080}}
   compression:
     enabled: true
-    mime-types: text/html,text/xml,text/plain,text/css,text/javascript,application/javascript,application/json
-    min-response-size: 1024
+    mime-types: text/html,text/xml,text/plain,text/css,text/javascript,application/javascript,application/json,image/svg+xml
+    min-response-size: 512
   servlet:
     session:
       timeout: 8h
@@ -51,5 +49,5 @@ app:
 vaadin:
   launch-browser: false
   liveReload:
-    enabled: true
+    enabled: false
   exclude-urls: /robots.txt
