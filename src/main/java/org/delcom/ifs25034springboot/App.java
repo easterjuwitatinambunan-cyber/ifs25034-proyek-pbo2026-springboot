@@ -9,6 +9,7 @@ import com.vaadin.flow.theme.lumo.Lumo;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
+/** Smart E-KYC: verifikasi calon nasabah dengan skor risiko transparan, deteksi kluster, dan jalur SDD/EDD. */
 @SpringBootApplication
 @StyleSheet(Lumo.STYLESHEET)
 @PWA(name = "Smart E-KYC", shortName = "SmartKYC")

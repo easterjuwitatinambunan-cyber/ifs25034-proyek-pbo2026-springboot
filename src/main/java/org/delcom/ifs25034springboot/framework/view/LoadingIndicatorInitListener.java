@@ -6,6 +6,8 @@ import com.vaadin.flow.server.VaadinServiceInitListener;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
+import java.util.function.Predicate;
+import java.util.stream.Collectors;
 import org.jsoup.nodes.DataNode;
 import org.jsoup.nodes.Document;
 import org.jsoup.nodes.Element;
@@ -13,6 +15,10 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
 
+/**
+ * Mengatur indikator loading global, meng-inline styles.css, menunda lumo.css, dan menyediakan shell semantik awal
+ * di luar #outlet agar Axe Core tidak terdampak jeda hidrasi Vaadin.
+ */
 @Component
 public class LoadingIndicatorInitListener implements VaadinServiceInitListener {
     private static final Logger LOG = LoggerFactory.getLogger(LoadingIndicatorInitListener.class);
@@ -23,6 +29,8 @@ public class LoadingIndicatorInitListener implements VaadinServiceInitListener {
     private static final String ID_ATTR = "id";
     private static final String BOOT_FALLBACK_ID = "boot-fallback";
     private static final String STYLESHEET_REL = "stylesheet";
+    private static final String INLINE_STYLE_ID = "smartekyc-inline-css";
+    private static final String FALLBACK_SCRIPT_ID = "boot-fallback-sync";
     private static final String BOOT_CSS =
             "vaadin-connection-indicator{display:none !important;}"
                     + ".boot-fallback{position:fixed;inset:0;z-index:1000;overflow:auto;}"
@@ -79,17 +87,17 @@ public class LoadingIndicatorInitListener implements VaadinServiceInitListener {
     }
 
     private static void injectInlineStyles(Document doc) {
-        if (doc.getElementById("smartekyc-inline-css") == null) {
+        if (doc.getElementById(INLINE_STYLE_ID) == null) {
             doc.head().appendElement("style")
-                    .attr(ID_ATTR, "smartekyc-inline-css")
+                    .attr(ID_ATTR, INLINE_STYLE_ID)
                     .appendChild(new DataNode(INLINE_STYLES));
         }
     }
 
     private static void injectFallbackScript(Document doc) {
-        if (doc.getElementById("boot-fallback-sync") == null) {
+        if (doc.getElementById(FALLBACK_SCRIPT_ID) == null) {
             doc.head().appendElement("script")
-                    .attr(ID_ATTR, "boot-fallback-sync")
+                    .attr(ID_ATTR, FALLBACK_SCRIPT_ID)
                     .appendChild(new DataNode(FALLBACK_SYNC_JS));
         }
     }
@@ -118,8 +126,7 @@ public class LoadingIndicatorInitListener implements VaadinServiceInitListener {
                 LOG.warn("Resource {} tidak ditemukan untuk inline CSS", STYLES_RESOURCE);
                 return "";
             }
-            String raw = new String(in.readAllBytes(), StandardCharsets.UTF_8);
-            return minifyCss(raw);
+            return minifyCss(new String(in.readAllBytes(), StandardCharsets.UTF_8));
         } catch (IOException e) {
             LOG.warn("Gagal membaca {} untuk inline CSS: {}", STYLES_RESOURCE, e.getMessage());
             return "";
@@ -127,42 +134,27 @@ public class LoadingIndicatorInitListener implements VaadinServiceInitListener {
     }
 
     static String minifyCss(String raw) {
-        String withoutComments = stripCssComments(raw);
-        StringBuilder out = new StringBuilder(withoutComments.length());
-        int start = 0;
-        int len = withoutComments.length();
-        while (start < len) {
-            int nl = withoutComments.indexOf('\n', start);
-            int end = nl < 0 ? len : nl;
-            String line = withoutComments.substring(start, end).trim();
-            if (!line.isEmpty()) {
-                if (!out.isEmpty()) {
-                    out.append(' ');
-                }
-                out.append(line);
-            }
-            start = end + 1;
-        }
-        return out.toString();
+        return stripCssComments(raw)
+                .lines()
+                .map(String::trim)
+                .filter(Predicate.not(String::isEmpty))
+                .collect(Collectors.joining(" "));
     }
 
     private static String stripCssComments(String raw) {
         StringBuilder out = new StringBuilder(raw.length());
-        int i = 0;
-        int len = raw.length();
-        while (i < len) {
-            int open = raw.indexOf("/*", i);
-            if (open < 0) {
-                out.append(raw, i, len);
-                break;
-            }
-            out.append(raw, i, open);
+        int cursor = 0;
+        int open = raw.indexOf("/*", cursor);
+        while (open >= 0) {
+            out.append(raw, cursor, open);
             int close = raw.indexOf("*/", open + 2);
             if (close < 0) {
-                break;
+                return out.toString();
             }
-            i = close + 2;
+            cursor = close + 2;
+            open = raw.indexOf("/*", cursor);
         }
+        out.append(raw, cursor, raw.length());
         return out.toString();
     }
 
