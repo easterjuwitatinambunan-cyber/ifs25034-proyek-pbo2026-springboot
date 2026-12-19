@@ -25,7 +25,7 @@ import com.vaadin.flow.router.Route;
 
 @Route(value = "profile", layout = MainLayout.class)
 @PageTitle("Profil | Smart E-KYC")
-public class ProfileView extends Main {
+public class ProfileView extends VerticalLayout {
     private final AuthUseCase auth;
     private final FileStorage storage;
     private final AuthSession session;
@@ -39,8 +39,10 @@ public class ProfileView extends Main {
         this.auth = auth;
         this.storage = storage;
         this.session = session;
+        setPadding(false);
+        setSpacing(false);
         setWidthFull();
-        getStyle().set("display", "flex").set("flex-direction", "column").set("min-height", "calc(100vh - 64px)");
+        getStyle().set("min-height", "calc(100vh - 64px)");
 
         avatar.setWidth("64px");
         avatar.setHeight("64px");
@@ -73,10 +75,11 @@ public class ProfileView extends Main {
         card.setWidthFull();
         card.getStyle().set("padding", "1.5rem").set("margin", "1.75rem auto");
 
-        Div wrapper = new Div(card);
-        wrapper.setWidthFull();
-        wrapper.getStyle().set("flex", "1 0 auto");
-        add(wrapper, MainLayout.createPortalFooter());
+        Main mainLandmark = new Main(card);
+        mainLandmark.setWidthFull();
+
+        add(mainLandmark, MainLayout.createPortalFooter());
+        expand(mainLandmark);
     }
 
     @Override
