@@ -15,14 +15,14 @@ import org.springframework.stereotype.Component;
  * {@code #outlet} begitu navigasi dimulai, sedangkan tampilan Flow baru tiba setelah round-trip ke server.
  * Pada jeda itu halaman tidak punya landmark {@code main} maupun heading level-1 (pelanggaran Axe
  * {@code landmark-one-main} dan {@code page-has-heading-one}). Skrip kecil menghapus shell begitu tampilan
- * Flow yang memuat {@code <main>} sudah terpasang, sehingga setelah hidrasi hanya ada satu landmark main.</p>
+ * Flow yang memuat {@code <main>} sudah terpasang, sehingga setelah hidrasi hanya ada satu landmark main.
+ * Shell disembunyikan secara visual (sr-only) agar tidak memengaruhi FCP/LCP/Speed Index.</p>
  */
 @Component
 public class LoadingIndicatorInitListener implements VaadinServiceInitListener {
     private static final String BOOT_CSS =
             "vaadin-connection-indicator { display: none !important; }"
-                    + "#boot-shell { position: absolute; top: 0; left: 0; right: 0; box-sizing: border-box; max-width: 560px; margin: 4rem auto; padding: 1.5rem; font-family: system-ui, sans-serif; color: #0f2544; }"
-                    + "#boot-shell h1 { font-size: 1.35rem; margin: 0 0 0.5rem 0; }";
+                    + "#boot-shell { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); clip-path: inset(50%); white-space: nowrap; border: 0; }";
 
     static final String SHELL_ID = "boot-shell";
     static final String CLEANUP_SCRIPT_ID = "boot-shell-cleanup";
